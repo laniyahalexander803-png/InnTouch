@@ -1,5 +1,6 @@
 
 const searchStorage = new SearchStorage(localStorage);
+const reservationStorage = new ReservationStorage(localStorage);
 
 document.getElementById('booking-form').addEventListener('submit', function(e) {
     e.preventDefault();
@@ -115,7 +116,8 @@ confirmButton.addEventListener('click', function() {
         confirmationDiv.textContent = 'Unable to confirm reservation.';
         return;
     }
-
+    reservationStorage.saveReservation(booking);
+    displaySavedReservations();
     confirmationDiv.innerHTML = `
         <h3 style="color: green;">Booking Confirmed!</h3>
         <p><strong>Reservation ID:</strong> ${booking.reservationId}</p>
@@ -125,9 +127,61 @@ confirmButton.addEventListener('click', function() {
         <p><strong>Guests:</strong> ${booking.guests}</p>
         <p><strong>Total Cost:</strong> $${booking.totalCost.toFixed(2)}</p>
         <p><strong>Status:</strong> ${booking.status}</p>
+        ${booking.status === 'Confirmed' ? `
+    <button type="button" class="cancel-reservation"
+        data-id="${booking.reservationId}">
+        Cancel Reservation
+    </button>
+` : ''}
     `;
 
     confirmButton.disabled = true;
     confirmButton.textContent = 'Reservation Confirmed';
 });  
 }
+function displaySavedReservations() {
+    const reservations = reservationStorage.getReservations();
+    const reservationList = document.getElementById('reservation-list');
+
+    if (reservations.length === 0) {
+        reservationList.textContent = 'No reservations found.';
+        return;
+    }
+
+    reservationList.innerHTML = reservations.map(booking => `
+        <div class="saved-reservation">
+            <h3>${booking.room}</h3>
+            <p><strong>Reservation ID:</strong> ${booking.reservationId}</p>
+            <p><strong>Check-in:</strong> ${booking.checkin}</p>
+            <p><strong>Check-out:</strong> ${booking.checkout}</p>
+            <p><strong>Guests:</strong> ${booking.guests}</p>
+            <p><strong>Total Cost:</strong> $${booking.totalCost.toFixed(2)}</p>
+            <p><strong>Status:</strong> ${booking.status}</p>
+
+            ${booking.status === 'Confirmed' ? `
+                <button type="button" class="cancel-reservation"
+                    data-id="${booking.reservationId}">
+                    Cancel Reservation
+                </button>
+            ` : ''}
+        </div>
+        <hr>
+    `).join('');
+
+    document.querySelectorAll('.cancel-reservation').forEach(button => {
+        button.addEventListener('click', function() {
+            const reservationId = this.dataset.id;
+
+            if (confirm('Are you sure you want to cancel this reservation?')) {
+                reservationStorage.cancelReservation(reservationId);
+
+                document.getElementById('reservation-summary').innerHTML = '';
+
+                displaySavedReservations();
+            }
+        });
+    });
+}
+
+displaySavedReservations();
+   
