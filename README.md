@@ -104,3 +104,39 @@ InnTouch is a web application designed to allow users to search for available ho
 * Add guest contact information.
 * Allow users to view their reservations.
 * Allow users to modify or cancel reservations.
+## Sprint 3 – Final Project Completion
+
+Sprint 3 focused on completing the reservation process, improving validation, and verifying the application's functionality.
+
+### Completed Improvements
+
+- Confirmed reservations are saved using localStorage.
+- Users can view previous bookings in the My Reservations section.
+- Users can cancel confirmed reservations.
+- Reservation information and cancellation status remain saved after refreshing the page.
+- Past check-in dates are rejected.
+- Existing functionality was reviewed and tested.
+
+### Final Automated Testing
+
+The application contains 36 passing automated tests across six test files. Nine additional tests were introduced during Sprint 3 to verify reservation storage, cancellation, and improved date validation.
+
+### Running the Application
+
+1. Clone the GitHub repository.
+2. Open the InnTouch project folder.
+3. Open index.html in a web browser.
+
+### Running Automated Tests
+
+Install the required dependencies using `npm install`, then run `npm test`.
+
+For Windows PowerShell, use `npm.cmd install` and `npm.cmd test` if necessary.
+
+### Known Limitations
+
+InnTouch is a front-end hotel reservation application that uses mock hotel room data and browser-based storage. It does not connect to a live hotel database, process payments, or create real hotel reservations.
+
+### Final Project Status
+
+All planned Sprint 3 functionality has been completed and tested.

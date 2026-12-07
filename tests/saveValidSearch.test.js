@@ -5,6 +5,8 @@ const { saveValidSearch } = validator;
 
 describe('Saving Valid Searches', () => {
 
+    const currentDate = new Date(2026, 10, 25);
+
     it('saves valid search information', () => {
         const storage = {
             saveSearch: vi.fn()
@@ -16,7 +18,10 @@ describe('Saving Valid Searches', () => {
             guests: '2'
         };
 
-        expect(saveValidSearch(searchData, storage)).toBeNull();
+        expect(
+            saveValidSearch(searchData, storage, currentDate)
+        ).toBeNull();
+
         expect(storage.saveSearch).toHaveBeenCalledWith(searchData);
     });
 
@@ -31,7 +36,10 @@ describe('Saving Valid Searches', () => {
             guests: '2'
         };
 
-        expect(saveValidSearch(searchData, storage)).not.toBeNull();
+        expect(
+            saveValidSearch(searchData, storage, currentDate)
+        ).not.toBeNull();
+
         expect(storage.saveSearch).not.toHaveBeenCalled();
     });
 
